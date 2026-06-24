@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'TT Ramillas';
+  src: url('/TT Ramillas Trial Variable Roman.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── brand palette ─────────────────────────────────────────────────────────
+   Registered under @theme so Tailwind generates bg-brown, text-brown,
+   bg-beige, border-beige, etc. as utility classes.
+   ──────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-brown:        #662f0e;
+  --color-brown-muted:  color-mix(in srgb, #662f0e 55%, #ffefdb);
+  --color-brown-accent: color-mix(in srgb, #662f0e 75%, #ffefdb);
+  --color-beige:        #ffefdb;
+  --color-beige-dark:   color-mix(in srgb, #ffefdb 82%, #662f0e);
+  --color-beige-card:   color-mix(in srgb, #ffefdb 94%, #ffffff);
+  --color-beige-line:   color-mix(in srgb, #ffefdb 78%, #662f0e);
+  --color-gold:         #c4912a;
+}
+
+/* ── semantic design tokens (used via var() throughout the page) ─────────── */
+:root {
+  --bg:     #ffefdb;
+  --bg2:    color-mix(in srgb, #ffefdb 95%, #662f0e);
+  --fg:     #a14829;
+  --fg2:    color-mix(in srgb, #662f0e 85%, #ffefdb);
+  --accent: color-mix(in srgb, #662f0e 75%, #ffefdb);
+  --gold:   #a14829;
+  --line:   color-mix(in srgb, #ffefdb 78%, #662f0e);
+  --card:   color-mix(in srgb, #ffefdb 94%, #ffffff);
+}

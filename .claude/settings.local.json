@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm dev *)",
+      "Bash(which npm *)",
+      "Read(//usr/local/bin/**)",
+      "Bash(find /opt /usr/local /Users/Amor -maxdepth 5 -name \"pnpm\" -o -name \"node\" 2>/dev/null | head -20)",
+      "Read(//opt/**)",
+      "Read(//Users/Amor/.nvm/versions/**)",
+      "Read(//Users/Amor/.volta/**)",
+      "Read(//Users/Amor/**)",
+      "Bash(command -v brew)",
+      "Bash(brew list *)"
+    ]
+  }
+}

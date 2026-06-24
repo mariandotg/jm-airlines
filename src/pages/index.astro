@@ -1,0 +1,896 @@
+---
+import '../styles/global.css';
+import { RSVP_DEADLINE, RSVP_DEADLINE_LABEL } from '../lib/config';
+const deadlineISO = RSVP_DEADLINE.toISOString();
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="rsvp-deadline" content={deadlineISO} />
+  <title>Milu & Jony – 10.10.2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<div class="toast" id="toast">Alias copiado <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-2px"><polyline points="20 6 9 17 4 12"/></svg></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" role="img" aria-label="Milu & Jony"></div>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#fecha">Fecha</a></li>
+    <li><a href="#lugar">Lugar</a></li>
+    <li><a href="#vestimenta">Cód. Vestimenta</a></li>
+    <li><a href="#checkin">Check-in</a></li>
+    <li><a href="#regalo">Regalo</a></li>
+    <li><a href="#social">Redes Sociales</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU DRAWER -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <ul>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#fecha">Fecha</a></li>
+    <li><a href="#lugar">Lugar</a></li>
+    <li><a href="#vestimenta">Cód. Vestimenta</a></li>
+    <li><a href="#checkin">Check-in</a></li>
+    <li><a href="#regalo">Regalo</a></li>
+    <li><a href="#social">Redes Sociales</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="/assets/hero.jpg" alt="Milu y Jony" class="hero-img" />
+  <div class="hero-content">
+    <div class="hero-title text-beige">Milu & Jony</div>
+    <div class="hero-date text-beige">10 · Octubre · 2026 &nbsp;·&nbsp; 17:30 hs</div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-section"></div>
+
+<div class="quote-text-block">
+  <p class="quote-text">
+    El vuelo más importante de nuestras vidas, ya tiene fecha confirmada.
+  </p>
+</div>
+
+<!-- NOSOTROS -->
+<section id="nosotros" class="nosotros-section">
+  <div class="section-label text-beige!">Nosotros</div>
+  <h2 class="section-title text-beige!">Plan de vuelo</h2>
+  <div class="divider bg-beige!"></div>
+  <p class="body-text text-beige!">
+    Hace 7 años de que comenzamos este viaje. <br/>
+    7 años de crecer, de momentos tristes, risas, aprendizajes y por sobretodo, 7 años de elegirnos todos los días.<br/>
+
+    Ahora, seguimos rumbo hacia nuestro próximo destino…
+  </p>
+</section>
+
+<!-- FECHA -->
+<section id="fecha" class="fecha-bg">
+  <div class="section-label">Cuando nos vemos</div>
+  <h2 class="section-title">Embarque</h2>
+  <div class="divider bg-white!"></div>
+
+  <div class="info-block mt-[160px]!">
+    <h3 class="text-white!">Fecha y hora:</h3>
+    <h2 class="section-title mb-0!">10 de octubre, 2026</h2>
+    <p>17:30hs</p>
+</section>
+
+<!-- COUNTDOWN BAND -->
+<div class="countdown-band">
+  <div class="countdown-band-label">Faltan</div>
+  <div class="countdown-row">
+    <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-unit">días</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-unit">horas</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-unit">min</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-unit">seg</span></div>
+  </div>
+</div>
+
+<!-- LUGAR -->
+<section id="lugar" class="lugar-bg">
+  <div class="section-label">Donde nos vemos</div>
+  <h2 class="section-title">Destino</h2>
+  <div class="divider bg-white!"></div>
+  <div class="info-block">
+    <h3 class="text-white!">Dirección:</h3>
+    <h2 class="section-title mb-0!">Quinta <br />Los Eucaliptos</h2>
+    <p>Gral. J. Balcarce 18, Gral. Rodríguez</p>
+  </div>
+  <a
+    href="https://maps.app.goo.gl/85YEh5hZfryFjgtM8"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn btn-light"
+  >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+      <circle cx="12" cy="9" r="2.5"/>
+    </svg>
+    Ver en Google Maps
+  </a>
+</section>
+
+<!-- VESTIMENTA -->
+<section class="bg-alt" id="vestimenta">
+  <div class="section-label">Código de Vestimenta</div>
+  <h2 class="section-title">Información de Equipaje</h2>
+  <div class="divider"></div>
+
+  <div class="dress-style-badge">Elegante Sport</div>
+  <p class="body-text" style="margin-top: 12px">
+    Looks arreglados y cómodos, acordes a la ocasión. Evitar zapatillas, ropa deportiva y prendas casuales.
+  </p>
+
+  <!-- Colores no permitidos -->
+  <div class="dress-forbidden-section">
+    <p class="dress-forbidden-title font-black text-xs sm:text-sm">Colores no permitidos en este vuelo</p>
+
+    <div class="dress-tone-group">
+      <div class="dress-tone-swatches">
+        <div class="crossed-circle" style="background: #ffffff"></div>
+        <div class="crossed-circle" style="background: #f2ece0"></div>
+        <div class="crossed-circle" style="background: #f5f0e4"></div>
+      </div>
+      <span class="dress-tone-label">Blanco · Crudo · Marfil</span>
+    </div>
+    <p class="dress-caption">O cualquier otro tono similar al vestido de la novia.</p>
+
+    
+    <div class="dress-tone-group" style="margin-top: 20px">
+      <p class="dress-forbidden-title font-black text-xs sm:text-sm">Otros colores no permitidos</p>
+      <div class="dress-tone-swatches">
+        <div class="tone-dot" style="background: #1a45d4"></div>
+        <div class="tone-dot" style="background: #2255e0"></div>
+        <div class="tone-dot" style="background: #1a68cc"></div>
+        <div class="tone-dot" style="background: #192f80"></div>
+      </div>
+      <span class="dress-tone-label">Tonos Azules</span>
+    </div>
+
+    <div class="dress-tone-group">
+      <div class="dress-tone-swatches">
+        <div class="tone-dot" style="background: #c8cdd4"></div>
+        <div class="tone-dot" style="background: #9ea6b0"></div>
+        <div class="tone-dot" style="background: #717a85"></div>
+        <div class="tone-dot" style="background: #535c68"></div>
+      </div>
+      <span class="dress-tone-label">Tonos Grises</span>
+    </div>
+
+    <div class="dress-tone-group">
+      <div class="dress-tone-swatches">
+        <div class="tone-dot" style="background: #c97b5c"></div>
+        <div class="tone-dot" style="background: #c2613d"></div>
+        <div class="tone-dot" style="background: #a84f2e"></div>
+        <div class="tone-dot" style="background: #8a4020"></div>
+      </div>
+      <span class="dress-tone-label">Tonos Terracota / Cobrizos</span>
+    </div>
+  </div>
+</section>
+
+<!-- CHECK-IN -->
+<section id="checkin">
+  <div class="section-label">Confirmación</div>
+  <h2 class="section-title">Realizá el check-in</h2>
+  <div class="divider"></div>
+  <p class="body-text" style="margin-bottom: 28px">
+    Confirmá tu asistencia completando el formulario. Si tenés alguna restricción
+    alimentaria, por favor indicala.
+  </p>
+
+  <!-- Shown when deadline has passed -->
+  <div id="checkin-closed" class="deadline-note" style="text-align:center; padding: 24px; display: none;">
+    El período de confirmación cerró el {RSVP_DEADLINE_LABEL}.<br />
+    <span style="color: var(--fg); font-weight: 500">¡Gracias a todos los que confirmaron!</span>
+  </div>
+
+  <!-- Form -->
+  <form id="rsvp-form">
+    <div class="form-group">
+      <label class="form-label" for="nombre">Nombre y apellido *</label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        class="form-input"
+        placeholder="Ej: María García"
+        required
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Restricción alimentaria</label>
+      <div class="chip-row" id="chip-row">
+        <span class="chip active" data-value="">Ninguna</span>
+        <span class="chip" data-value="Vegetariano">Vegetariano</span>
+        <span class="chip" data-value="Vegano">Vegano</span>
+        <span class="chip" data-value="Celíaco">Celíaco</span>
+        <span class="chip" data-value="__otra__">Otra</span>
+      </div>
+      <input
+        id="otra-input"
+        type="text"
+        class="form-input"
+        placeholder="Contanos cuál..."
+        style="margin-top: 10px; display: none;"
+        autocomplete="off"
+      />
+    </div>
+
+    <button type="submit" id="submit-btn" class="btn filled" style="width: 100%; justify-content: center;">
+      Confirmar asistencia
+    </button>
+
+    <div id="result-box" class="result-box" style="display: none;"></div>
+
+    <div class="deadline-note">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-2px"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 1 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg> Fecha límite para confirmar: <br /><strong>{RSVP_DEADLINE_LABEL}</strong><br />
+      El formulario se cierra automáticamente.
+    </div>
+  </form>
+</section>
+
+<!-- REGALO -->
+<section id="regalo" class="bg-alt">
+  <div class="section-label">Regalo</div>
+  <h2 class="section-title">¿Querés<br/>regalarnos algo?</h2>
+  <div class="divider"></div>
+  <p class="body-text" style="margin-bottom: 24px">
+    Tu presencia es el mejor regalo. Si querés sumarte con algo más, acá está nuestro alias:
+  </p>
+  <div class="alias-card">
+    <div>
+      <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg2); margin-bottom: 2px;">Alias</div>
+      <div class="alias-val">jm.airlines</div>
+    </div>
+    <button class="btn gold" id="copy-alias-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="9" y="9" width="13" height="13" rx="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      Copiar alias
+    </button>
+  </div>
+</section>
+
+<section class="mensaje-final-section">
+  <h2 class="section-title text-beige!">Abróchense los cinturones…<br/>
+    El viaje está a punto de comenzar!</h2>
+</section>
+<!-- REDES -->
+<section class="social-section" id="social">
+  <div class="section-label">Redes sociales</div>
+  <h2 class="section-title" style="text-align: center">Seguinos en Instagram</h2>
+  <div class="divider" style="margin: 24px auto"></div>
+  <div class="social-icons">
+    <a href="https://instagram.com/jm.airlines" target="_blank" rel="noopener noreferrer" class="social-icon rounded-lg " aria-label="Instagram">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Milu &amp; Jony &nbsp;·&nbsp; 10.10.2026 &nbsp;·&nbsp; Con amor <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-2px"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+</footer>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Poppins', sans-serif; background: var(--bg); color: var(--fg); }
+
+
+  /* ── nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: transparent; border-bottom: 1px solid transparent;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; gap: 16px;
+    transition: background 0.3s ease, border-color 0.3s ease, padding 0.3s ease;
+  }
+  nav.scrolled {
+    background: var(--bg); border-bottom-color: var(--line);
+    padding-top: 14px; padding-bottom: 14px;
+  }
+  .nav-logo {
+    display: block;
+    height: 32px;
+    /* aspect ratio from SVG viewBox 233.54 / 30.77 */
+    width: calc(32px * 233.54 / 30.77);
+    background-color: var(--color-beige);
+    -webkit-mask-image: url('/logo-jmairlines.svg');
+    mask-image: url('/logo-jmairlines.svg');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    transition: background-color 0.3s ease;
+  }
+  nav.scrolled .nav-logo { background-color: var(--fg); }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: #fff; }
+  nav.scrolled .nav-links a { color: var(--fg2); }
+  nav.scrolled .nav-links a:hover { color: var(--fg); }
+
+  /* ── hero ── */
+  .hero {
+    position: relative; height: 92vh; min-height: 520px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-end;
+    overflow: hidden; padding-bottom: 56px;
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: calc(50% - 24px) top;
+    filter: brightness(0.62);
+  }
+  .hero-content { position: relative; text-align: center; color: #fff; padding: 0 20px; margin-bottom: 80px; }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); margin-bottom: 14px;
+  }
+  .hero-title {
+    font-family: 'TT Ramillas', serif;
+    font-size: clamp(52px, 14vw, 100px);
+    font-weight: 300; line-height: 1; letter-spacing: 0.02em; margin-bottom: 18px;
+  }
+  .hero-date {
+    font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); display: flex; flex-direction: column;
+    align-items: center; gap: 6px; animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(6px); }
+  }
+
+  .nosotros-section {
+    background: var(--fg);
+  }
+  /* ── sections ── */
+  section { padding: 72px 24px; max-width: 480px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--fg2); margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'TT Ramillas', serif;
+    font-size: clamp(30px, 7vw, 44px); font-weight: 300;
+    line-height: 1.15; margin-bottom: 18px; color: var(--fg);
+  }
+  .divider { width: 48px; height: 1px; background: var(--gold); margin: 24px 0; }
+  .body-text { font-size: 15px; line-height: 1.75; color: var(--fg2); font-weight: 300; }
+  .bg-alt { background: var(--bg2); }
+
+  /* ── quote ── */
+  .quote-section {
+    position: relative;
+    z-index: 1;
+    margin-top: -140px;
+    background-image: url('/assets/nube-2.png');
+    background-size: cover;
+    background-position: center top;
+    color: var(--bg);
+    padding: 200px 32px 100px; text-align: center;
+  }
+  .quote-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    /* background: rgba(30, 10, 0, 0.42); */
+    pointer-events: none;
+  }
+  .quote-section > * { position: relative; }
+  .quote-mark {
+    font-family: 'TT Ramillas', serif;
+    font-size: 80px; line-height: 0.5; color: var(--gold);
+    display: block; margin-bottom: 12px;
+  }
+  .quote-text-block {
+    background: var(--bg);
+    padding: 0 32px;
+    text-align: center;
+    margin-bottom: 44px;
+  }
+  .quote-text {
+    font-family: 'TT Ramillas', serif;
+    font-size: clamp(20px, 5vw, 28px); font-weight: 300; font-style: italic;
+    line-height: 1.5; color: var(--fg); max-width: 360px; margin: 0 auto;
+    color: var(--fg);
+  }
+
+  /* ── fecha section with background image ── */
+  .fecha-bg {
+    position: relative;
+    background-image: url('/date-and-time-image.JPG');
+    background-size: cover;
+    background-position-y: center;
+    height: 396px;
+  }
+  .fecha-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: #2b130b50;
+    /* background: rgba(0, 0, 0, 0.55); */
+    pointer-events: none;
+  }
+  .fecha-bg > * { position: relative; }
+  .fecha-bg .section-label { color: rgba(255,255,255,0.6); }
+  .fecha-bg .section-title { color: #fff; }
+  .fecha-bg .info-block h3 { color: var(--gold); }
+  .fecha-bg .info-block p { color: rgba(255,255,255,0.75); }
+  .fecha-bg .cd-box { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.2); }
+  .fecha-bg .cd-num { color: var(--fg); }
+  .fecha-bg .cd-unit { color: var(--fg2); }
+  .fecha-bg .divider { background: var(--gold); }
+
+  /* ── lugar section with background image ── */
+  .lugar-bg {
+    position: relative;
+    background-image: url('/assets/venue.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+  .lugar-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    /* background: rgba(0, 0, 0, 0.65); */
+    background: #28120a8f;
+    pointer-events: none;
+  }
+  .lugar-bg > * { position: relative; }
+  .lugar-bg .section-label { color: rgba(255,255,255,0.6); }
+  .lugar-bg .section-title { color: #fff; }
+  .lugar-bg .info-block h3 { color: var(--gold); }
+  .lugar-bg .info-block p { color: rgba(255,255,255,0.75); }
+  .lugar-bg .divider { background: var(--gold); }
+
+  /* ── countdown band ── */
+  .countdown-band {
+    background: var(--bg);
+    padding: 24px 32px;
+    text-align: center;
+  }
+  .countdown-band-label {
+    font-size: 16px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--fg); margin-bottom: 20px;
+  }
+  .countdown-band .countdown-row { justify-content: center; max-width: 480px; margin: 0 auto; }
+  .countdown-band .cd-box { background: rgba(255,255,255,0.08); border-color: var(--line); }
+  .countdown-band .cd-num { color: var(--fg); }
+  .countdown-band .cd-unit { color: var(--fg2); }
+
+  /* ── countdown ── */
+  .countdown-row { display: flex; gap: 12px; margin-top: 28px; }
+  .cd-box {
+    flex: 1; border: 1px solid var(--line); border-radius: 4px;
+    padding: 14px 8px; text-align: center; background: var(--card);
+  }
+  .cd-num {
+    font-family: 'TT Ramillas', serif;
+    font-size: 36px; font-weight: 300; color: var(--fg); display: block;
+  }
+  .cd-unit {
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--fg2); display: block; margin-top: 2px;
+  }
+
+  /* ── info block ── */
+  .info-block { margin-bottom: 8px; margin-top: 70px }
+  .info-block h3 {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2px;
+  }
+  .info-block p { font-size: 15px; color: var(--fg2); line-height: 1.6; font-weight: 300; }
+
+  /* ── buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1.5px solid var(--fg); border-radius: 8px;
+    padding: 11px 22px; font-size: 12px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--fg); text-decoration: none;
+    background: transparent; cursor: pointer;
+    transition: background 0.2s, color 0.2s; font-family: 'Poppins', sans-serif;
+  }
+  .btn:hover { background: var(--fg); color: #ffffff; }
+  .btn.filled { background: var(--fg); color: var(--bg); }
+  .btn.filled:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  .btn.gold { border-color: var(--gold); color: var(--gold); }
+  .btn.gold:hover { background: var(--gold); color: #ffffff; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn.btn-light { border-color: rgba(255,255,255,0.7); color: #fff; }
+  .btn.btn-light:hover { background: rgba(255,255,255,0.15); border-color: #fff; }
+
+  /* ── check-in form ── */
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block; font-size: 10px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--fg2); margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; font-size: 15px; background: var(--card);
+    color: var(--fg); font-family: 'Poppins', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input::placeholder {
+    color: rgba(161, 72, 41, 0.3);
+  }
+  .form-input:focus { border-color: var(--fg); }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 7px 14px; border: 1px solid var(--line); border-radius: 20px;
+    font-size: 13px; color: var(--fg2); cursor: pointer;
+    transition: all 0.15s; background: var(--card);
+    font-family: 'Poppins', sans-serif; user-select: none;
+  }
+  .chip.active { border-color: var(--fg); background: var(--fg); color: var(--bg); }
+  .deadline-note {
+    margin-top: 18px; padding: 12px 16px;
+    border: 1px dashed var(--line); border-radius: 4px;
+    font-size: 12px; color: var(--fg2); line-height: 1.6;
+  }
+  .result-box {
+    margin-top: 16px; padding: 16px;
+    border-radius: 4px; text-align: center;
+    font-size: 14px; line-height: 1.6;
+  }
+  .result-box.success { background: oklch(95% 0.05 145); color: oklch(35% 0.1 145); }
+  .result-box.error   { background: oklch(96% 0.04 20);  color: oklch(40% 0.12 20); }
+
+  /* ── dress code ── */
+  .dress-style-badge {
+    display: inline-block;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold);
+    padding: 5px 14px; border-radius: 20px;
+  }
+  .dress-forbidden-title {
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--fg2); margin-bottom: 8px;
+  }
+  .crossed-circle {
+    position: relative; width: 44px; height: 44px;
+    border-radius: 50%; border: 1.5px solid oklch(72% 0.04 65);
+    margin-right: -10px;
+    overflow: hidden; flex-shrink: 0;
+  }
+  .crossed-circle::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: -8%;
+    width: 116%; height: 1.5px;
+    background: oklch(48% 0.13 28);
+    transform: translateY(-50%) rotate(-38deg);
+  }
+  .dress-caption {
+    margin-top: 0; font-size: 13px; color: var(--fg2);
+    font-style: italic; line-height: 1.5;
+  }
+  .dress-tone-group {
+    margin-top: 8px;
+  }
+  .dress-tone-swatches {
+    display: flex; gap: 0;
+  }
+  .tone-dot {
+    width: 44px; height: 44px; border-radius: 50%;
+    margin-right: -10px; border: 2px solid var(--bg2);
+    flex-shrink: 0;
+  }
+  .tone-dot:last-child { margin-right: 0; }
+  .dress-tone-label {
+    display: block; margin-top: 12px;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--fg2);
+  }
+
+  .dress-forbidden-section { margin-top: 16px; border: 1px solid var(--fg);
+    padding: 12px;
+    border-radius: 8px; }
+
+  /* ── regalo ── */
+  .alias-card {
+    border: 1px solid var(--line); border-radius: 4px;
+    padding: 20px; background: var(--card);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .alias-val {
+    font-family: 'TT Ramillas', serif;
+    font-size: 22px; font-weight: 400; color: var(--fg); letter-spacing: 0.05em;
+    line-height: 22px;
+  }
+
+  /* ── social ── */
+  .social-section { text-align: center; }
+  .social-icons { display: flex; gap: 16px; justify-content: center; margin-top: 0px; }
+  .social-icon {
+    width: 44px; height: 44px; border: 1px solid var(--fg); background: var(--fg);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--bg); text-decoration: none; font-size: 20%;
+    transition: all 0.2s;
+  }
+  .social-icon:hover { border-color: var(--fg); color: var(--bg); }
+  .hashtag {
+    margin-top: 14px; font-family: 'TT Ramillas', serif;
+    font-size: 22px; font-style: italic; color: var(--fg2);
+  }
+
+  /* ── footer ── */
+  footer {
+    background: var(--fg); color: var(--bg);
+    text-align: center; padding: 32px 24px;
+    font-size: 12px; letter-spacing: 0.1em;
+  }
+
+  /* ── toast ── */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: oklch(65.405% 0.18441 147.746); color: #fff; padding: 10px 20px;
+    border-radius: 4px; font-size: 13px; z-index: 999;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    font-family: 'Poppins', sans-serif; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  /* ── hamburger ── */
+  .hamburger {
+    display: none;
+    flex-direction: column; justify-content: center; gap: 5px;
+    width: 36px; height: 36px; background: none; border: none;
+    cursor: pointer; padding: 4px; flex-shrink: 0;
+  }
+  .hamburger span {
+    display: block; height: 1.5px; background: var(--color-beige);
+    transition: transform 0.25s, opacity 0.25s, background 0.3s;
+    transform-origin: center;
+  }
+  nav.scrolled .hamburger span { background: var(--fg); }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .mensaje-final-section {
+    position: relative;
+    background-image: url('/map-image2.jpg');
+    background-size: 160%;
+    background-position: calc(50% - 12px) calc(50% - 32px);
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    height: 230px;
+  }
+  .mensaje-final-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(0, 0, 0, 0.52);
+    pointer-events: none;
+  }
+  .mensaje-final-section > * { position: relative; }
+  .mensaje-final-section h2 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  /* ── mobile drawer ── */
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 61px; left: 0; right: 0; z-index: 99;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    transform: translateY(-8px); opacity: 0;
+    transition: transform 0.25s, opacity 0.25s;
+    pointer-events: none;
+  }
+  .mobile-menu.open {
+    transform: translateY(0); opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-menu ul { list-style: none; padding: 8px 0 16px; }
+  .mobile-menu ul li a {
+    display: block; padding: 14px 24px;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--fg2); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-menu ul li a:hover { color: var(--fg); }
+
+  @media (max-width: 480px) {
+    nav { padding: 12px 16px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .mobile-menu { display: block; }
+    section { padding: 32px 20px; }
+  }
+</style>
+
+<script>
+  /* ── countdown ── */
+  const WEDDING = new Date("2026-10-10T17:30:00");
+  function pad(n: number) { return String(n).padStart(2, "0"); }
+  function tick() {
+    const diff = Math.max(0, WEDDING.getTime() - Date.now());
+    (document.getElementById("cd-days")  as HTMLElement).textContent = pad(Math.floor(diff / 86400000));
+    (document.getElementById("cd-hours") as HTMLElement).textContent = pad(Math.floor((diff % 86400000) / 3600000));
+    (document.getElementById("cd-mins")  as HTMLElement).textContent = pad(Math.floor((diff % 3600000) / 60000));
+    (document.getElementById("cd-secs")  as HTMLElement).textContent = pad(Math.floor((diff % 60000) / 1000));
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ── deadline check ── */
+  const DEADLINE = new Date(
+    (document.querySelector('meta[name="rsvp-deadline"]') as HTMLMetaElement)?.content
+  );
+  if (Date.now() > DEADLINE.getTime()) {
+    (document.getElementById("rsvp-form") as HTMLElement).style.display = "none";
+    (document.getElementById("checkin-closed") as HTMLElement).style.display = "block";
+  }
+
+  /* ── restriction chips ── */
+  let selectedRestriction = "";
+  const chips = document.querySelectorAll<HTMLElement>("#chip-row .chip");
+  const otraInput = document.getElementById("otra-input") as HTMLInputElement;
+
+  chips.forEach(chip => {
+    chip.addEventListener("click", () => {
+      chips.forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      const val = chip.dataset.value ?? "";
+      if (val === "__otra__") {
+        otraInput.style.display = "block";
+        otraInput.focus();
+        selectedRestriction = "__otra__";
+      } else {
+        otraInput.style.display = "none";
+        otraInput.value = "";
+        selectedRestriction = val;
+      }
+    });
+  });
+
+  /* ── form submit ── */
+  const form     = document.getElementById("rsvp-form") as HTMLFormElement;
+  const nameInput = document.getElementById("nombre") as HTMLInputElement;
+  const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
+  const resultBox = document.getElementById("result-box") as HTMLDivElement;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]!));
+  const iconCheckCircle = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+
+  function showResult(html: string, success: boolean) {
+    resultBox.innerHTML = html;
+    resultBox.className = `result-box ${success ? "success" : "error"}`;
+    resultBox.style.display = "block";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nombre = nameInput.value.trim();
+    if (!nombre) return;
+
+    const restriccion = selectedRestriction === "__otra__"
+      ? otraInput.value.trim()
+      : selectedRestriction;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Confirmando...";
+    resultBox.style.display = "none";
+
+    try {
+      const res = await fetch("/api/rsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre, restriccion }),
+      });
+      const data = await res.json();
+
+      if (data.ok) {
+        showResult(`${iconCheckCircle}¡Hola ${esc(nombre)}! Tu asistencia fue confirmada.`, true);
+        nameInput.value = "";
+        chips.forEach(c => c.classList.remove("active"));
+        (document.querySelector<HTMLElement>('[data-value=""]') as HTMLElement).classList.add("active");
+        otraInput.style.display = "none";
+        otraInput.value = "";
+        selectedRestriction = "";
+      } else if (data.error === "not_found") {
+        showResult("No encontramos tu nombre en la lista de invitados.", false);
+      } else if (data.error === "not_configured") {
+        showResult("El sistema aún no está configurado.", false);
+      } else {
+        showResult("Hubo un error. Intentá de nuevo.", false);
+      }
+    } catch {
+      showResult("Hubo un error de conexión. Intentá de nuevo.", false);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Confirmar asistencia";
+    }
+  });
+
+  /* ── nav scroll behaviour ── */
+  const nav = document.querySelector('nav') as HTMLElement;
+  const hero = document.querySelector('.hero') as HTMLElement;
+  function updateNav() {
+    nav.classList.toggle('scrolled', window.scrollY > hero.offsetHeight * 0.6);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* ── hamburger menu ── */
+  const hamburger = document.getElementById("hamburger") as HTMLButtonElement;
+  const mobileMenu = document.getElementById("mobile-menu") as HTMLDivElement;
+
+  hamburger.addEventListener("click", () => {
+    const isOpen = hamburger.classList.toggle("open");
+    mobileMenu.classList.toggle("open", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+    mobileMenu.setAttribute("aria-hidden", String(!isOpen));
+  });
+
+  mobileMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      hamburger.classList.remove("open");
+      mobileMenu.classList.remove("open");
+      hamburger.setAttribute("aria-expanded", "false");
+      mobileMenu.setAttribute("aria-hidden", "true");
+    });
+  });
+
+  /* ── copy alias ── */
+  document.getElementById("copy-alias-btn")!.addEventListener("click", () => {
+    const alias = "jm.airlines";
+    const toast = document.getElementById("toast") as HTMLElement;
+    const show = () => { toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 2200); };
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(alias).then(show).catch(() => fallbackCopy(alias, show));
+    } else {
+      fallbackCopy(alias, show);
+    }
+  });
+
+
+  function fallbackCopy(text: string, cb: () => void) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;top:-9999px;left:-9999px;opacity:0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand("copy"); cb(); } catch {}
+    document.body.removeChild(ta);
+  }
+</script>
+
+</body>
+</html>

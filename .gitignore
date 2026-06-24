@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.vercel/
+
+# Astro
+.astro/
+
+# Env — keep .env.example, never commit .env
+.env
+.env.local
+.env.*.local
