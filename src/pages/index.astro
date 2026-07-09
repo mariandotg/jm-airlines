@@ -154,30 +154,30 @@ const deadlineISO = RSVP_DEADLINE.toISOString();
     <div class="dress-tone-group" style="margin-top: 20px">
       <p class="dress-forbidden-title font-black text-xs sm:text-sm">Otros colores no permitidos</p>
       <div class="dress-tone-swatches">
-        <div class="tone-dot" style="background: #1a45d4"></div>
-        <div class="tone-dot" style="background: #2255e0"></div>
-        <div class="tone-dot" style="background: #1a68cc"></div>
-        <div class="tone-dot" style="background: #192f80"></div>
+        <div class="crossed-circle-white" style="background: #1a45d4"></div>
+        <div class="crossed-circle-white" style="background: #2255e0"></div>
+        <div class="crossed-circle-white" style="background: #1a68cc"></div>
+        <div class="crossed-circle-white" style="background: #192f80"></div>
       </div>
       <span class="dress-tone-label">Tonos Azules</span>
     </div>
 
     <div class="dress-tone-group">
       <div class="dress-tone-swatches">
-        <div class="tone-dot" style="background: #c8cdd4"></div>
-        <div class="tone-dot" style="background: #9ea6b0"></div>
-        <div class="tone-dot" style="background: #717a85"></div>
-        <div class="tone-dot" style="background: #535c68"></div>
+        <div class="crossed-circle-white" style="background: #c8cdd4"></div>
+        <div class="crossed-circle-white" style="background: #9ea6b0"></div>
+        <div class="crossed-circle-white" style="background: #717a85"></div>
+        <div class="crossed-circle-white" style="background: #535c68"></div>
       </div>
       <span class="dress-tone-label">Tonos Grises</span>
     </div>
 
     <div class="dress-tone-group">
       <div class="dress-tone-swatches">
-        <div class="tone-dot" style="background: #c97b5c"></div>
-        <div class="tone-dot" style="background: #c2613d"></div>
-        <div class="tone-dot" style="background: #a84f2e"></div>
-        <div class="tone-dot" style="background: #8a4020"></div>
+        <div class="crossed-circle-white" style="background: #c97b5c"></div>
+        <div class="crossed-circle-white" style="background: #c2613d"></div>
+        <div class="crossed-circle-white" style="background: #a84f2e"></div>
+        <div class="crossed-circle-white" style="background: #8a4020"></div>
       </div>
       <span class="dress-tone-label">Tonos Terracota / Cobrizos</span>
     </div>
@@ -601,6 +601,20 @@ const deadlineISO = RSVP_DEADLINE.toISOString();
     top: 50%; left: -8%;
     width: 116%; height: 1.5px;
     background: oklch(48% 0.13 28);
+    transform: translateY(-50%) rotate(-38deg);
+  }
+    .crossed-circle-white {
+    position: relative; width: 44px; height: 44px;
+    border-radius: 50%; border: 1.5px solid oklch(72% 0.04 65);
+    margin-right: -10px;
+    overflow: hidden; flex-shrink: 0;
+  }
+  .crossed-circle-white::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: -8%;
+    width: 116%; height: 1.5px;
+    background: oklch(100% 0.00011 271.152);
     transform: translateY(-50%) rotate(-38deg);
   }
   .dress-caption {
